@@ -1,305 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mummy Nonso — authentic Italian cuisine crafted with fresh ingredients and family tradition since 1995.">
+  <meta name="theme-color" content="#c0392b">
+  <title>Mummy Nonso Restaurant</title>
 
-    <title>Mummy Nonso Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600;700;800&display=swap">
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Set theme before paint to avoid flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mn-theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
 
 <body>
-<header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="navbar">
+  <header>
+    <nav class="navbar" aria-label="Primary">
+      <a href="#" class="logo">Mummy Nonso</a>
 
-        <h1 class="logo">Mummy Nonso</h1>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reservation">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-        <ul class="nav-links">
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
 
-            <li><a href="#">Home</a></li>
-
-            <li><a href="#">Menu</a></li>
-
-            <li><a href="#">About</a></li>
-
-            <li><a href="#">Reservations</a></li>
-
-            <li><a href="#">Contact</a></li>
-
-        </ul>
-
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
     </nav>
 
-</header>
-<main>
+    <div class="nav-overlay" id="nav-overlay"></div>
+  </header>
 
-    <section class="hero">
+  <main id="main">
 
-        <div class="hero-content">
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img
+          src="images/restaurant.jpg"
+          alt=""
+          role="presentation"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </div>
 
-            <h2>Authentic Italian Cuisine</h2>
-
-            <p>
-                Experience handcrafted dishes made with fresh ingredients,
-                rich flavors, and a warm atmosphere that feels like home.
-            </p>
-
-            <div class="hero-buttons">
-
-               <a href="#" class="btn-primary">Reserve a Table</a>
-
-                <a href="#" class="btn-secondary">View Menu</a>
-
-            </div>
-
+      <div class="hero-content">
+        <span class="eyebrow">Since 1995</span>
+        <h1>Authentic Italian Cuisine</h1>
+        <p>
+          Experience handcrafted dishes made with fresh ingredients,
+          rich flavors, and a warm atmosphere that feels like home.
+        </p>
+        <div class="hero-buttons">
+          <a href="#reservation" class="btn-primary">Reserve a Table</a>
+          <a href="#menu" class="btn-secondary">View Menu</a>
         </div>
-
+      </div>
     </section>
-    <section class="about">
 
-    <div class="about-image">
+    <section class="about reveal" id="about">
+      <div class="about-image">
+        <img src="images/about.jpg" alt="Warm dining room interior at Mummy Nonso" loading="lazy" decoding="async" width="600" height="450">
+      </div>
 
-        <img src="images/about.jpg" alt="Restaurant Interior">
-
-    </div>
-
-    <div class="about-content">
-
+      <div class="about-content">
         <h2>Our Story</h2>
-
         <p>
-            Since 1995, Mummy Nonso has been serving authentic Italian cuisine
-            crafted with fresh ingredients and family traditions passed down
-            through generations.
+          Since 1995, Mummy Nonso has been serving authentic Italian cuisine
+          crafted with fresh ingredients and family traditions passed down
+          through generations.
         </p>
-
         <p>
-            Whether you're celebrating a special occasion or enjoying a casual
-            dinner, our welcoming atmosphere and handcrafted dishes create an
-            unforgettable dining experience.
+          Whether you're celebrating a special occasion or enjoying a casual
+          dinner, our welcoming atmosphere and handcrafted dishes create an
+          unforgettable dining experience.
         </p>
+        <a href="#about" class="btn-primary">Learn More</a>
+      </div>
+    </section>
 
-        <a href="#" class="btn-primary">Learn More</a>
-
-    </div>
-
-</section>
-<section class="menu">
-
-    <div class="section-title">
+    <section class="menu" id="menu">
+      <div class="section-title reveal">
+        <span class="eyebrow">Favorites</span>
         <h2>Featured Menu</h2>
         <p>Our guests' favorite dishes.</p>
-    </div>
+      </div>
 
-    <div class="menu-grid">
+      <div class="menu-grid">
+        <article class="menu-card reveal">
+          <div class="menu-card-media">
+            <img src="images/pizza.jpg" alt="Margherita pizza with fresh basil" loading="lazy" decoding="async" width="400" height="300">
+          </div>
+          <div class="menu-content">
+            <h3>Margherita Pizza</h3>
+            <p>Fresh mozzarella, basil, tomatoes and handcrafted dough baked in a wood-fired oven.</p>
+            <span>$18</span>
+          </div>
+        </article>
 
-        <div class="menu-card">
+        <article class="menu-card reveal">
+          <div class="menu-card-media">
+            <img src="images/pasta.jpg" alt="Creamy Alfredo pasta with grilled chicken" loading="lazy" decoding="async" width="400" height="300">
+          </div>
+          <div class="menu-content">
+            <h3>Creamy Alfredo Pasta</h3>
+            <p>Rich parmesan cream sauce with grilled chicken and freshly made fettuccine.</p>
+            <span>$22</span>
+          </div>
+        </article>
 
-            <img src="images/pizza.jpg" alt="Margherita Pizza">
+        <article class="menu-card reveal">
+          <div class="menu-card-media">
+            <img src="images/steak.jpg" alt="Grilled ribeye steak with vegetables" loading="lazy" decoding="async" width="400" height="300">
+          </div>
+          <div class="menu-content">
+            <h3>Grilled Ribeye</h3>
+            <p>Premium ribeye served with roasted vegetables and garlic mashed potatoes.</p>
+            <span>$35</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-            <div class="menu-content">
-
-                <h3>Margherita Pizza</h3>
-
-                <p>
-                    Fresh mozzarella, basil, tomatoes and
-                    handcrafted dough baked in a wood-fired oven.
-                </p>
-
-                <span>$18</span>
-
-            </div>
-
-        </div>
-
-        <div class="menu-card">
-
-            <img src="images/pasta.jpg" alt="Creamy Pasta">
-
-            <div class="menu-content">
-
-                <h3>Creamy Alfredo Pasta</h3>
-
-                <p>
-                    Rich parmesan cream sauce with grilled chicken
-                    and freshly made fettuccine.
-                </p>
-
-                <span>$22</span>
-
-            </div>
-
-        </div>
-
-        <div class="menu-card">
-
-            <img src="images/steak.jpg" alt="Grilled Steak">
-
-            <div class="menu-content">
-
-                <h3>Grilled Ribeye</h3>
-
-                <p>
-                    Premium ribeye served with roasted vegetables
-                    and garlic mashed potatoes.
-                </p>
-
-                <span>$35</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<section class="features">
-
-    <div class="section-title">
-
+    <section class="features">
+      <div class="section-title reveal">
+        <span class="eyebrow">Why Us</span>
         <h2>Why Choose Mummy Nonso?</h2>
+        <p>More than a meal — an unforgettable experience.</p>
+      </div>
 
-        <p>More than a meal—an unforgettable experience.</p>
-
-    </div>
-
-    <div class="feature-grid">
-
-        <div class="feature-card">
-
-            <div class="feature-icon">🍅</div>
-
-            <h3>Fresh Ingredients</h3>
-
-            <p>
-                We source seasonal produce and premium ingredients daily.
-            </p>
-
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">🍅</div>
+          <h3>Fresh Ingredients</h3>
+          <p>We source seasonal produce and premium ingredients daily.</p>
         </div>
 
-        <div class="feature-card">
-
-            <div class="feature-icon">👨‍🍳</div>
-
-            <h3>Expert Chefs</h3>
-
-            <p>
-                Every dish is prepared by experienced chefs with passion.
-            </p>
-
+        <div class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">👨‍🍳</div>
+          <h3>Expert Chefs</h3>
+          <p>Every dish is prepared by experienced chefs with passion.</p>
         </div>
 
-        <div class="feature-card">
-
-            <div class="feature-icon">🍷</div>
-
-            <h3>Fine Dining</h3>
-
-            <p>
-                Elegant ambience perfect for family dinners and celebrations.
-            </p>
-
+        <div class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">🍷</div>
+          <h3>Fine Dining</h3>
+          <p>Elegant ambience perfect for family dinners and celebrations.</p>
         </div>
+      </div>
+    </section>
 
-    </div>
-
-</section>
-<section class="testimonials">
-
-    <div class="section-title">
-
+    <section class="testimonials">
+      <div class="section-title reveal">
+        <span class="eyebrow">Reviews</span>
         <h2>What Our Customers Say</h2>
-
         <p>Real reviews from happy guests.</p>
+      </div>
 
-    </div>
+      <div class="testimonial-container">
+        <blockquote class="testimonial-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review">"The best Italian food I've had outside of Italy. Every dish was absolutely delicious!"</p>
+          <h4>— Sarah M.</h4>
+        </blockquote>
 
-    <div class="testimonial-container">
+        <blockquote class="testimonial-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review">"Fantastic atmosphere and friendly staff. We'll definitely be coming back."</p>
+          <h4>— David J.</h4>
+        </blockquote>
 
-        <div class="testimonial-card">
+        <blockquote class="testimonial-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review">"Beautiful restaurant, amazing desserts, and excellent customer service."</p>
+          <h4>— Emma L.</h4>
+        </blockquote>
+      </div>
+    </section>
 
-            <div class="stars">★★★★★</div>
-
-            <p class="review">
-                "The best Italian food I've had outside of Italy.
-                Every dish was absolutely delicious!"
-            </p>
-
-            <h4>— Sarah M.</h4>
-
-        </div>
-
-        <div class="testimonial-card">
-
-            <div class="stars">★★★★★</div>
-
-            <p class="review">
-                "Fantastic atmosphere and friendly staff.
-                We'll definitely be coming back."
-            </p>
-
-            <h4>— David J.</h4>
-
-        </div>
-
-        <div class="testimonial-card">
-
-            <div class="stars">★★★★★</div>
-
-            <p class="review">
-                "Beautiful restaurant, amazing desserts,
-                and excellent customer service."
-            </p>
-
-            <h4>— Emma L.</h4>
-
-        </div>
-
-    </div>
-
-</section>
-<section class="reservation">
-
-    <div class="reservation-content">
-
+    <section class="reservation reveal" id="reservation">
+      <div class="reservation-content">
         <h2>Reserve Your Table Today</h2>
-
         <p>
-            Experience authentic Italian cuisine in a warm,
-            welcoming atmosphere. Reserve now and let us
-            make your evening unforgettable.
+          Experience authentic Italian cuisine in a warm, welcoming atmosphere.
+          Reserve now and let us make your evening unforgettable.
         </p>
+        <a href="#" class="btn-primary">Book a Table</a>
+      </div>
+    </section>
 
-        <a href="#" class="btn-primary">
-            Book a Table
-        </a>
+  </main>
 
-    </div>
-
-</section>
-<footer>
-
+  <footer id="contact">
     <div class="footer-content">
-
-        <h3>Mummy Nonso Restaurant</h3>
-
-        <p>
-            Authentic Italian cuisine crafted with passion since 1998.
-        </p>
-
-        <p>
-            © 2026 Mummy Nonso Restaurant. All rights reserved.
-        </p>
-
+      <h3>Mummy Nonso Restaurant</h3>
+      <p>Authentic Italian cuisine crafted with passion since 1995.</p>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reservation">Reservations</a></li>
+      </ul>
+      <p>© 2026 Mummy Nonso Restaurant. All rights reserved.</p>
     </div>
+  </footer>
 
-</footer>
-
-</section>
-
-</main>
+  <script src="script.js" defer></script>
 </body>
-
 </html>
